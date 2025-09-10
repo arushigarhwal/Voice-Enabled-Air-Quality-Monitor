@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html>
+<head><title>Gas Sensor Logs</title></head>
+<body>
+    <h1>📜 Gas Sensor Readings (Last 10)</h1>
+    <ul>
+        {% for r in readings %}
+            <li>{{ r.timestamp }} — {{ r.value }}</li>
+        {% endfor %}
+    </ul>
+    <a href="/">← Back to Dashboard</a>
+</body>
+</html>

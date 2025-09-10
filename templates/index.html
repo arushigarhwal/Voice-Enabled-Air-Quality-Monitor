@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Live Gas Sensor Dashboard</title>
+    <script>
+        async function fetchData() {
+            try {
+                const response = await fetch('/latest');
+                const data = await response.json();
+                document.getElementById('gas-value').innerText = data.gas_value;
+            } catch (error) {
+                document.getElementById('gas-value').innerText = "Error!";
+            }
+        }
+
+        // Fetch every 2 seconds
+        setInterval(fetchData, 2000);
+        window.onload = fetchData;
+    </script>
+</head>
+<body>
+    <h1>🌫️ Gas Sensor Live Dashboard</h1>
+    <h2>Gas Value: <span id="gas-value">Loading...</span></h2>
+</body>
+</html>
